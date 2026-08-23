@@ -1,75 +1,49 @@
-# React + TypeScript + Vite
+# 🥊 TaskFlow Competitive Strategy Director
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Autonomous Multi-Agent Competitive Intelligence & Sales Battlecard Generator**  
+> Built at **Lyzr Agent Labs - Nagpur** using Lyzr Agent Studio, React (TypeScript), Tailwind CSS, and Vite.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Overview
+Modern sales teams lose deals simply because they lack fast, up-to-date competitor insights. Researching competitor pricing, scraping feature sets, and aligning them with internal product positioning usually takes hours of manual work. 
 
-## React Compiler
+**TaskFlow Competitive Strategy Director** solves this by leveraging an autonomous multi-agent swarm. By delegating tasks between a live web-scouting agent and an internal product expert, it generates comprehensive, structured sales battlecards and objection-handling scripts in seconds.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Multi-Agent Architecture
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Our system uses a **Manager-Worker Orchestration Model** built on Lyzr Agent Studio:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **👑 Competitive Strategy Director (Manager Agent):**  
+   Receives user prompts (e.g., *"Build a battlecard against Asana"*), breaks down the task, and orchestrates the execution flow.
+2. **🌐 Web Research Scout (Worker 1):**  
+   Performs live web lookups to extract real-time competitor pricing, core features, and public market positioning.
+3. **📄 TaskFlow Product Expert (Worker 2):**  
+   Queries internal proprietary product knowledge bases (PDF RAG) to retrieve TaskFlow's exact features, tiering, and USPs ($15/seat/month, automated workflows, SOC-2 compliance).
+4. **📊 Synthesis Engine:**  
+   The Manager Agent merges external web data and internal product specs into a polished Markdown response featuring comparison tables and tailored sales scripts.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 💻 Tech Stack
 
-```
+* **AI & Multi-Agent Orchestration:** Lyzr Agent Studio (v3 Inference & Graph API)
+* **Frontend UI:** React, TypeScript, Tailwind CSS
+* **Build Tool & Proxy:** Vite (configured for local API routing & CORS bypass)
+* **Tools & Integration:** Composio Web Tools / Lyzr Knowledge Base RAG
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📂 Project Structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+```text
+taskflow-competitive-director/
+├── src/
+│   ├── CompetitiveDirector.tsx  # Main UI Component with chat interface & demo chips
+│   ├── App.tsx                  # Root Application Component
+│   └── main.tsx                 # React DOM Entry
+├── vite.config.ts               # Vite dev server proxy configuration for Lyzr API
+├── package.json                 # Dependencies & scripts
+└── README.md                    # Project documentation
